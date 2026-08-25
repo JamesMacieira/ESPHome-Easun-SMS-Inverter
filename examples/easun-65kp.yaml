@@ -1,8 +1,8 @@
-# This is an example configuration file for the Easun 6.5KP inverter using the ESPHome framework.
-# It is designed to be used with the easun_sms.yaml package, which provides safe, read-only 
-#telemetry modules for the Easun SMS CVTE protocol.
-# the all packages contein 285 sensor, some of them are repeated, but they are used in different modules, 
-# so they are not duplicated in the final configuration and some dont return any value.
+# Complete ESPHome configuration for an Easun SMS 6.5KP inverter.
+#
+# This example uses the Full package. It exposes the entire documented CVTE
+# Modbus register map, including writable engineering and factory controls.
+# Begin with easun-65kp-lite.yaml unless you understand those controls.
 
 
 substitutions:
