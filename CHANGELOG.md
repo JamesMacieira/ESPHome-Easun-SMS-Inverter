@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Restrict the AC charging-current control (register `0x4105`) to the values
+  accepted by VMH6KU-based inverters: 2 A and 10–120 A in 10 A increments.
+
 ## v1.0.0
 
 First stable release.

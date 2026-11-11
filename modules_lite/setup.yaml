@@ -116,9 +116,8 @@ select:
       return {};
     entity_category: config
 
-
-number:
-
+  # Register 0x4105 is continuously adjustable on some models. VMH6KU-based
+  # inverters accept only the values listed below (Easun CVTE Modbus v1.20).
   - platform: modbus_controller
     modbus_controller_id: sms_0
     name: "${name} AC Charging Current Setting"
@@ -126,8 +125,22 @@ number:
     skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
+    optionsmap:
+      "2 A": 2
+      "10 A": 10
+      "20 A": 20
+      "30 A": 30
+      "40 A": 40
+      "50 A": 50
+      "60 A": 60
+      "70 A": 70
+      "80 A": 80
+      "90 A": 90
+      "100 A": 100
+      "110 A": 110
+      "120 A": 120
     write_lambda: |-
-      const uint16_t requested = static_cast<uint16_t>(x);
+      const uint16_t requested = static_cast<uint16_t>(value);
       const auto requested_state = x;
       auto *controller = id(sms_0);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4105, 1, std::vector<uint16_t>{requested});
@@ -140,11 +153,9 @@ number:
       };
       controller->queue_command(command);
       return {};
-    min_value: 2
-    max_value: 120
-    step: 1
-    unit_of_measurement: A
     entity_category: config
+
+number:
 
   - platform: modbus_controller
     modbus_controller_id: sms_0
