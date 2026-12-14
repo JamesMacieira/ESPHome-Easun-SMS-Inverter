@@ -8,7 +8,6 @@ sensor:
     modbus_controller_id: sms_0
     id: ${name}_battery_percentage
     name: "${name} Battery Percentage"
-    skip_updates: 5
     address: 0x0152
     register_type: holding
     value_type: S_WORD
@@ -17,10 +16,9 @@ sensor:
     state_class: measurement
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_diagnostics
     id: ${name}_bus_voltage
     name: "${name} Bus Voltage"
-    skip_updates: 5
     address: 0x0154
     register_type: holding
     value_type: S_WORD
@@ -35,7 +33,6 @@ sensor:
     modbus_controller_id: sms_0
     id: ${name}_battery_voltage
     name: "${name} Battery Voltage"
-    skip_updates: 5
     address: 0x0155
     register_type: holding
     value_type: S_WORD
@@ -93,10 +90,9 @@ sensor:
       - multiply: 0.1
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_diagnostics
     id: ${name}_bms_temperature
     name: "${name} BMS Temperature"
-    skip_updates: 5
     address: 0x0195
     register_type: holding
     value_type: S_WORD
@@ -108,10 +104,9 @@ sensor:
       - multiply: 0.1
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_diagnostics
     id: ${name}_battery_soh
     name: "${name} Battery SOH"
-    skip_updates: 5
     address: 0x0197
     register_type: holding
     value_type: S_WORD
@@ -119,10 +114,9 @@ sensor:
     state_class: measurement
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_diagnostics
     id: ${name}_battery_capacity
     name: "${name} Battery Capacity"
-    skip_updates: 5
     address: 0x0198
     register_type: holding
     value_type: U_WORD

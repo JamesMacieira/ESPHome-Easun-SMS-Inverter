@@ -9,3 +9,19 @@ packages:
   setup: !include modules_lite/setup.yaml
   states: !include modules_lite/states.yaml
   time: !include modules_lite/time.yaml
+
+
+# Keep the main controller in the device configuration for live readings.
+modbus_controller:
+  - id: sms_diagnostics
+    address: 0x01
+    modbus_id: modbus_0
+    update_interval: 24s
+  - id: sms_counters
+    address: 0x01
+    modbus_id: modbus_0
+    update_interval: 44s
+  - id: sms_settings
+    address: 0x01
+    modbus_id: modbus_0
+    update_interval: 80s
