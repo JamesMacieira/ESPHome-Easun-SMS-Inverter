@@ -19,7 +19,6 @@ sensor:
     id: ${name}_pv_current
     name: "${name} PV Current"
     address: 0x0261
-    register_count: 2
     register_type: holding
     value_type: U_DWORD
     unit_of_measurement: A
@@ -34,7 +33,6 @@ sensor:
     id: ${name}_pv_power
     name: "${name} PV Power"
     address: 0x0263
-    register_count: 2
     register_type: holding
     value_type: U_DWORD
     unit_of_measurement: W
