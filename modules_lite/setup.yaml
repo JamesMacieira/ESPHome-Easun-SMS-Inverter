@@ -1,10 +1,9 @@
 select:
  
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Output Priority Setting"
     address: 0x4102
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     optionsmap:
@@ -15,7 +14,7 @@ select:
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(value);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(
           controller, 0x4102, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
@@ -37,10 +36,9 @@ select:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Charging Priority Setting"
     address: 0x4104
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     optionsmap:
@@ -50,7 +48,7 @@ select:
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(value);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(
           controller, 0x4104, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
@@ -72,10 +70,9 @@ select:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Maximum Charging Current Setting"
     address: 0x4106
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     optionsmap:
@@ -95,7 +92,7 @@ select:
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(value);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(
           controller, 0x4106, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
@@ -119,10 +116,9 @@ select:
   # Register 0x4105 is continuously adjustable on some models. VMH6KU-based
   # inverters accept only the values listed below (Easun CVTE Modbus v1.20).
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} AC Charging Current Setting"
     address: 0x4105
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     optionsmap:
@@ -142,7 +138,7 @@ select:
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(value);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4105, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -158,17 +154,16 @@ select:
 number:
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Battery Low Voltage Alarm Setting"
     address: 0x4108
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     lambda: return x * 0.1f;
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(lroundf(x * 10.0f));
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4108, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -186,17 +181,16 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Battery Shutdown Voltage Setting"
     address: 0x4109
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     lambda: return x * 0.1f;
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(lroundf(x * 10.0f));
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4109, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -214,17 +208,16 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Battery To AC Voltage Setting"
     address: 0x410C
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     lambda: return x * 0.1f;
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(lroundf(x * 10.0f));
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x410C, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -242,17 +235,16 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Return To Battery Voltage Setting"
     address: 0x410D
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     lambda: return x * 0.1f;
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(lroundf(x * 10.0f));
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x410D, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -270,16 +262,15 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Low SOC Shutdown Setting"
     address: 0x4120
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(x);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4120, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -297,16 +288,15 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} Battery SOC Setting"
     address: 0x4121
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(x);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4121, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
@@ -324,16 +314,15 @@ number:
     entity_category: config
 
   - platform: modbus_controller
-    modbus_controller_id: sms_0
+    modbus_controller_id: sms_settings
     name: "${name} SOC To AC Power Setting"
     address: 0x4122
-    skip_updates: 19
     value_type: U_WORD
     use_write_multiple: true
     write_lambda: |-
       const uint16_t requested = static_cast<uint16_t>(x);
       const auto requested_state = x;
-      auto *controller = id(sms_0);
+      auto *controller = id(sms_settings);
       auto command = esphome::modbus_controller::ModbusCommandItem::create_write_multiple_command(controller, 0x4122, 1, std::vector<uint16_t>{requested});
       command.on_data_func = [controller, item, requested, requested_state](auto type, uint16_t address, const auto &data) {
         controller->on_write_register_response(type, address, data);
